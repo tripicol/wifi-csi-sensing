@@ -1,0 +1,30 @@
+Output of:  python csi_zones.py zone*.pcap empty_?.pcap --mac E8:94:F6:91:4B:1F
+Real recordings, 3 Dec 2026 (lab room, AP-Pi 3.5 m, 5 rounds x 30 s per label)
+
+Loading 25 recordings...
+Frame type used for all recordings: 1000  (counts over all files: {'1000': 81293, '1100': 34, '1111': 1773, '1010': 1, '0100': 1})
+
+Labels: ['empty', 'zone1', 'zone2', 'zone3', 'zone4']
+Runs:   ['a', 'b', 'c', 'd', 'e']   |  windows: 750  |  features per window: 65
+
+Leave-one-run-out results:
+  test on run 'a': accuracy  98.0%  (150 windows)
+  test on run 'b': accuracy  86.0%  (150 windows)
+  test on run 'c': accuracy  98.0%  (150 windows)
+  test on run 'd': accuracy  90.7%  (150 windows)
+  test on run 'e': accuracy  79.3%  (150 windows)
+
+OVERALL accuracy: 90.4%   (random guessing would be 20.0%)
+
+Per-label results:
+              precision    recall  f1-score   support
+
+       empty       0.96      0.88      0.92       150
+       zone1       0.95      0.96      0.95       150
+       zone2       0.96      0.95      0.95       150
+       zone3       0.80      0.82      0.81       150
+       zone4       0.87      0.91      0.89       150
+
+    accuracy                           0.90       750
+   macro avg       0.91      0.90      0.90       750
+weighted avg       0.91      0.90      0.90       750
