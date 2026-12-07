@@ -11,13 +11,26 @@ which of four floor zones a person is standing in.
 
 | What | Result |
 |---|---|
-| Motion detection | Motion score < 0.002 in an empty room vs 0.05–0.13 while walking (≈50–100×) |
+| Motion detection | Motion score 0.0002–0.0009 in an empty room vs 0.01–0.20 while walking (≈100× on average) |
 | Zone classification (empty + 4 zones) | **90.4 %** correct vs 20 % chance, leave-one-round-out ([full output](results/zone_classification.txt)) |
 | Per label | empty 88 % · zone 1 96 % · zone 2 95 % · zone 3 82 % · zone 4 91 % |
+| Where the link "sees" (grid) | 1.6–2.5 dB change on the AP–Pi line vs 0.4–0.9 dB 1 m off it (empty-vs-empty noise 0.31 dB) |
 | CSI rate fix | 13.6 → 111.4 usable CSI packets/s by switching to broadcast traffic |
 
 ![Zone accuracy](results/figures/zone_accuracy.png)
-![Empty room vs walking](results/figures/empty_vs_walking.jpg)
+**Empty room vs walking** (30 s each):
+
+![Empty room](results/figures/empty_test_csi.png)
+![Walking](results/figures/walking_test_csi.png)
+![Motion comparison](results/figures/motion_comparison.png)
+
+**Measured sensitivity grid:** how much a person standing at each spot changes the CSI shape.
+![Sensitivity grid](results/figures/map_grid.png)
+
+**Estimated positions:** each held-out 1 s window placed by the classifier's zone probabilities; confusions are between neighbouring zones.
+![Estimated positions](results/figures/map_positions.png)
+
+More: [zone fingerprints](results/figures/map_fingerprints.png) · [feature map (PCA)](results/figures/map_features.png)
 
 ## How it works
 
